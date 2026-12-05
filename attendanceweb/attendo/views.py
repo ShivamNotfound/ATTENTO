@@ -111,7 +111,7 @@ def faculty_login(request):
 
         if user is not None:
             login(request,user)
-            return redirect('/attendo/Faculty/home')
+            return redirect('/attendo/faculty/home')
     return render(request,'Faculty/login.html')
 @ensure_csrf_cookie
 def faculty_register(request):
@@ -268,7 +268,7 @@ def add_sub(request,class_id):
                 f_name=f_name,
                 faculty_id=faculty.id
         )
-        return redirect(f"/attendo/Faculty/subjects/{class_id}")
+        return redirect(f"/attendo/faculty/subjects/{class_id}")
     return render(request,"Faculty/addsub.html",{'class_id':class_id})
 
 @ensure_csrf_cookie
@@ -311,7 +311,7 @@ def faculty_addperiod(request,class_id,day,period_num):
             day=day,
             period=period_num
         )
-        return redirect(f'/attendo/Faculty/timetable/{class_id}')
+        return redirect(f'/attendo/faculty/timetable/{class_id}')
     return render(request,'Faculty/addperiod.html',{'class_id':class_id})
 def faculty_chooseperiod(request,class_id):
     period=Period.objects.filter(classes_id=class_id,day=datetime.date.today().strftime("%A").lower())
