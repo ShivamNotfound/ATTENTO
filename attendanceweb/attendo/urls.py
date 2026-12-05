@@ -31,7 +31,8 @@ urlpatterns=[path("student/home",views.student_home,name="student_interface"),
             path('faculty/logout',views.logout_faculty,name='logout'),
             path('home',views.home,name='home'),
             path('student/subwiseAttendance/<int:class_id>',views.subwise_attendance,name='subwise_attendance'),
-            path('student/subwiseAttendance/<int:class_id>/subwisehistory/<int:sub_id>',views.subwise_history,name='subwise_history')
+            path('student/subwiseAttendance/<int:class_id>/subwisehistory/<int:sub_id>',views.subwise_history,name='subwise_history'),
+            path('keep_alive',views.keep_alive,name='keep_alive'),
 ]           
              
              

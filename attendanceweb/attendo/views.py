@@ -336,3 +336,7 @@ def mark_attendance(request,class_id,subject_id,period_num):
 def logout_faculty(request):
     logout(request)
     return redirect("/attendo/home")
+
+
+def keep_alive(request):
+    return JsonResponse({'status':'success'})
