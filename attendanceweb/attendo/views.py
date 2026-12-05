@@ -29,6 +29,7 @@ def student_register(request):
                 user=User.objects.create_user(username=username,password=password)
                 user.save()
                 student_user.user=user
+                student_user.save()
                 
 
 
@@ -110,25 +111,26 @@ def faculty_login(request):
 
         if user is not None:
             login(request,user)
-            return redirect('/attendo/faculty/home')
-    return render(request,'faculty/login.html')
+            return redirect('/attendo/Faculty/home')
+    return render(request,'Faculty/login.html')
 @ensure_csrf_cookie
 def faculty_register(request):
     if request.method == 'POST':
         username=request.POST['username']
         password=request.POST['password']
         if(username=="" or password==""):
-            return render(request,'faculty/register.html')
+            return render(request,'Faculty/register.html')
         if Faculty.objects.filter(username=username).exists():
             faculty=Faculty.objects.get(username=username)
 
             if faculty.user:
                 # already have an account
-                return render(request,'faculty/register.html') 
+                return render(request,'Faculty/register.html') 
             else:
                 user=User.objects.create_user(username=username,password=password)
                 user.save()
                 faculty.user=user
+                faculty.save()
                 
 
 
@@ -136,8 +138,8 @@ def faculty_register(request):
             user=User.objects.create_user(username=username,password=password)
             user.save()
             Faculty.objects.create(user=user,username=username)
-        return redirect("/attendo/faculty/login")
-    return render(request,'faculty/register.html')
+        return redirect("/attendo/Faculty/login")
+    return render(request,'Faculty/register.html')
 
 @ensure_csrf_cookie
 def faculty_home(request):
@@ -242,7 +244,7 @@ def faculty_addclass(request):
 
 def subjectview(request,class_id):
     subjects=Subject.objects.filter(class_assigned_id=class_id)
-    return render(request,"faculty/subjectview.html",{'classes':class_id,'subjects':subjects})
+    return render(request,"Faculty/subjectview.html",{'classes':class_id,'subjects':subjects})
 
 @ensure_csrf_cookie
 def add_sub(request,class_id):
@@ -266,8 +268,8 @@ def add_sub(request,class_id):
                 f_name=f_name,
                 faculty_id=faculty.id
         )
-        return redirect(f"/attendo/faculty/subjects/{class_id}")
-    return render(request,"faculty/addsub.html",{'class_id':class_id})
+        return redirect(f"/attendo/Faculty/subjects/{class_id}")
+    return render(request,"Faculty/addsub.html",{'class_id':class_id})
 
 @ensure_csrf_cookie
 def faculty_timetable(request,class_id):      
@@ -292,7 +294,7 @@ def faculty_timetable(request,class_id):
             friday.delete()
         else:
             saturday.delete()
-    return render(request,"faculty/timetable.html",{'classes':class_id,'monday':monday,'tuesday':tuesday,'wednesday':wednesday,'thursday':thursday,'friday':friday,'saturday':saturday,'mon_len':len(monday),'tues_len':len(tuesday),'wed_len':len(wednesday),'thurs_len':len(thursday),'fri_len':len(friday),'sat_len':len(saturday)})
+    return render(request,"Faculty/timetable.html",{'classes':class_id,'monday':monday,'tuesday':tuesday,'wednesday':wednesday,'thursday':thursday,'friday':friday,'saturday':saturday,'mon_len':len(monday),'tues_len':len(tuesday),'wed_len':len(wednesday),'thurs_len':len(thursday),'fri_len':len(friday),'sat_len':len(saturday)})
 
 def faculty_addperiod(request,class_id,day,period_num):
     if request.method=='POST':
@@ -309,8 +311,8 @@ def faculty_addperiod(request,class_id,day,period_num):
             day=day,
             period=period_num
         )
-        return redirect(f'/attendo/faculty/timetable/{class_id}')
-    return render(request,'faculty/addperiod.html',{'class_id':class_id})
+        return redirect(f'/attendo/Faculty/timetable/{class_id}')
+    return render(request,'Faculty/addperiod.html',{'class_id':class_id})
 def faculty_chooseperiod(request,class_id):
     period=Period.objects.filter(classes_id=class_id,day=datetime.date.today().strftime("%A").lower())
     subject=Subject.objects.all()
@@ -325,7 +327,7 @@ def mark_attendance(request,class_id,subject_id,period_num):
             status=request.POST[f"status{student.id}"]
             date=datetime.date.today()
             attendance=Attendance.objects.create(status=status,date=date,student_id=student.id,subject_id=subject_id,period=period_num)
-        return redirect(f'/attendo/faculty/chooseperiod/{class_id}')
+        return redirect(f'/attendo/Faculty/chooseperiod/{class_id}')
     students=Students.objects.filter(classes_id=class_id)
     subject=Subject.objects.get(id=subject_id)
     return render(request,'Faculty/markattendance.html',{'students':students,'subject':subject,'class_id':class_id,'period_num':period_num})
