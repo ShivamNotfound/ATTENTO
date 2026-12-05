@@ -31,8 +31,9 @@ if ENVIRONMENT == 'production':
 else:
     DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'attendo-dr07.onrender.com']
 
+CSRF_TRUSTED_ORIGINS = ['https://attendo-dr07.onrender.com']
 
 # Application definition
 
