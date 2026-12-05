@@ -17,7 +17,8 @@ def student_register(request):
     if request.method == 'POST':
         username=request.POST['username']
         password=request.POST['password']
-
+        if(username=="" or password==""):
+            return render(request,'student/student_register.html')
         if StudentUser.objects.filter(username=username).exists():
             student_user=StudentUser.objects.get(username=username)
 
@@ -116,7 +117,8 @@ def faculty_register(request):
     if request.method == 'POST':
         username=request.POST['username']
         password=request.POST['password']
-
+        if(username=="" or password==""):
+            return render(request,'faculty/register.html')
         if Faculty.objects.filter(username=username).exists():
             faculty=Faculty.objects.get(username=username)
 
