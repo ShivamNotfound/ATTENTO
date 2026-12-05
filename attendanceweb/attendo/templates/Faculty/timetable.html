@@ -92,7 +92,7 @@
             <div class="periods">{{period.name}}</div>
             {% endfor %}
             {% if fri_len < 8 %}
-            <button onclick="location.href='addperiod/friday/{{fri_len}}'">AddPeriod</button>
+            <button onclick="location.href='addperiod/friday/{{fri_len}}/'">AddPeriod</button>
             {% endif %}
             <form method="POST">
                 {% csrf_token %}
@@ -105,7 +105,7 @@
             <div class="periods">{{period.name}}</div>
             {% endfor %}
             {% if sat_len < 8 %}
-            <button onclick="location.href='addperiod/saturday/{sat_len}'">AddPeriod</button>
+            <button onclick="location.href='addperiod/saturday/{{sat_len}}'">AddPeriod</button>
             {% endif %}
             <form method="POST">
                 {% csrf_token %}
